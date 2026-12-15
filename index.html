@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>for-summer</title>
+    <style>
+      @layer base, layout, components;
+
+      @layer base {
+        :root {
+          --bg-light: #f4f8fb;
+          --bg-glow-light: #dff1ff;
+          --surface-light: #ffffff;
+          --text-light: #0d2235;
+          --muted-light: #3d566d;
+          --border-light: #6287a8;
+          --accent-light: #0b5cab;
+          --accent-hover-light: #084888;
+          --accent-text-light: #ffffff;
+          --sun-light: #ffb703;
+          --horizon-light: #7cc6fe;
+
+          --bg-dark: #081523;
+          --bg-glow-dark: #102a43;
+          --surface-dark: #0f2236;
+          --text-dark: #f0f6fc;
+          --muted-dark: #b3c7da;
+          --border-dark: #5d83a8;
+          --accent-dark: #63b3ff;
+          --accent-hover-dark: #8cc8ff;
+          --accent-text-dark: #061524;
+          --sun-dark: #ffd166;
+          --horizon-dark: #1d4e78;
+
+          --bg: var(--bg-light);
+          --bg-glow: var(--bg-glow-light);
+          --surface: var(--surface-light);
+          --text: var(--text-light);
+          --muted: var(--muted-light);
+          --border: var(--border-light);
+          --accent: var(--accent-light);
+          --accent-hover: var(--accent-hover-light);
+          --accent-text: var(--accent-text-light);
+          --sun: var(--sun-light);
+          --horizon: var(--horizon-light);
+
+          @media (prefers-color-scheme: dark) {
+            --bg: var(--bg-dark);
+            --bg-glow: var(--bg-glow-dark);
+            --surface: var(--surface-dark);
+            --text: var(--text-dark);
+            --muted: var(--muted-dark);
+            --border: var(--border-dark);
+            --accent: var(--accent-dark);
+            --accent-hover: var(--accent-hover-dark);
+            --accent-text: var(--accent-text-dark);
+            --sun: var(--sun-dark);
+            --horizon: var(--horizon-dark);
+          }
+
+          @supports (color: light-dark(white, black)) {
+            --bg: light-dark(var(--bg-light), var(--bg-dark));
+            --bg-glow: light-dark(var(--bg-glow-light), var(--bg-glow-dark));
+            --surface: light-dark(var(--surface-light), var(--surface-dark));
+            --text: light-dark(var(--text-light), var(--text-dark));
+            --muted: light-dark(var(--muted-light), var(--muted-dark));
+            --border: light-dark(var(--border-light), var(--border-dark));
+            --accent: light-dark(var(--accent-light), var(--accent-dark));
+            --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+            --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+            --sun: light-dark(var(--sun-light), var(--sun-dark));
+            --horizon: light-dark(var(--horizon-light), var(--horizon-dark));
+          }
+
+          color-scheme: light dark;
+          accent-color: var(--accent);
+
+          --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+          --text-heading: 1.25rem;
+          --text-body: 1.0625rem;
+          --text-sm: 0.9375rem;
+          --radius-pill: 999px;
+          --radius-card: 16px;
+          --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+          --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+        }
+
+        @media (forced-colors: active) {
+          :root {
+            --bg: Canvas;
+            --surface: Canvas;
+            --text: CanvasText;
+            --muted: CanvasText;
+            --border: CanvasText;
+            --accent: Highlight;
+            --accent-hover: Highlight;
+            --accent-text: HighlightText;
+          }
+        }
+
+        html,
+        body,
+        header,
+        main,
+        section,
+        div,
+        button {
+          box-sizing: border-box;
+        }
+
+        html {
+          font-family: var(--font-sans);
+          background-color: var(--bg);
+          color: var(--text);
+          -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+          margin: 0;
+          min-block-size: 100dvh;
+          display: grid;
+          grid-template-rows: auto 1fr;
+          background: radial-gradient(
+            110% 70% at 50% 0%,
+            var(--bg-glow) 0%,
+            var(--bg) 68%
+          );
+          line-height: 1.55;
+          font-size: var(--text-body);
+        }
+
+        h1,
+        h2,
+        p,
+        ul {
+          margin-block: 0;
+        }
+      }
+
+      @layer layout {
+        .site-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          inline-size: min(100%, 68rem);
+          margin-inline: auto;
+          padding-block: 1.5rem;
+          padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        .wordmark {
+          font-size: var(--text-heading);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--text);
+          text-decoration: none;
+        }
+
+        .hero {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          text-align: center;
+          inline-size: min(100%, 68rem);
+          margin-inline: auto;
+          padding-block: clamp(3rem, 11dvh, 7.5rem) 4rem;
+          padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+          gap: 1.5rem;
+        }
+
+        .hero-art {
+          inline-size: min(100%, 16rem);
+          block-size: auto;
+          aspect-ratio: 16 / 9;
+        }
+
+        .hero-title {
+          font-size: clamp(2.85rem, 1.4rem + 6vw, 6.25rem);
+          font-weight: 800;
+          line-height: 0.96;
+          letter-spacing: -0.04em;
+          max-inline-size: 14ch;
+          text-wrap: balance;
+        }
+
+        .hero-copy {
+          max-inline-size: 48ch;
+          font-size: var(--text-body);
+          color: var(--muted);
+          text-wrap: pretty;
+        }
+
+        .hero-actions {
+          margin-block-start: 0.25rem;
+        }
+
+        .guide-panel {
+          inline-size: min(100%, 34rem);
+          margin-block-start: 0.5rem;
+          text-align: start;
+        }
+      }
+
+      @layer components {
+        .wordmark:focus-visible,
+        .primary-btn:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+
+        .primary-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-block-size: 48px;
+          min-inline-size: 48px;
+          padding-block: 0.75rem;
+          padding-inline: 1.5rem;
+          border: 1px solid transparent;
+          border-radius: var(--radius-pill);
+          background-color: var(--accent);
+          color: var(--accent-text);
+          font: inherit;
+          font-size: var(--text-sm);
+          font-weight: 600;
+          cursor: pointer;
+          transition:
+            transform 140ms var(--ease-out),
+            background-color 140ms var(--ease-out);
+        }
+
+        .primary-btn:hover {
+          background-color: var(--accent-hover);
+        }
+
+        .primary-btn:active {
+          transform: scale(0.98);
+        }
+
+        .guide-card {
+          padding: 1.5rem;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-card);
+          background-color: var(--surface);
+        }
+
+        .guide-card h2 {
+          font-size: var(--text-heading);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin-block-end: 0.75rem;
+        }
+
+        .guide-list {
+          padding-inline-start: 1.25rem;
+          display: grid;
+          gap: 0.5rem;
+          font-size: var(--text-body);
+          color: var(--muted);
+        }
+
+        .guide-list code {
+          font-family: inherit;
+          font-weight: 600;
+          color: var(--text);
+        }
+
+        .guide-panel {
+          opacity: 1;
+          transform: translateY(0);
+          transform-origin: top center;
+          transition:
+            opacity 120ms var(--ease-in),
+            transform 120ms var(--ease-in),
+            display 120ms allow-discrete;
+        }
+
+        .guide-panel[hidden] {
+          display: none;
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+
+        .guide-panel:not([hidden]) {
+          transition:
+            opacity 220ms var(--ease-out),
+            transform 220ms var(--ease-out);
+
+          @starting-style {
+            opacity: 0;
+            transform: translateY(-6px);
+          }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-title,
+          .hero-copy,
+          .hero-actions {
+            animation: rise-in 320ms var(--ease-out) backwards;
+          }
+
+          .hero-copy {
+            animation-delay: 50ms;
+          }
+
+          .hero-actions {
+            animation-delay: 90ms;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .primary-btn {
+            transition: background-color 140ms linear;
+          }
+
+          .primary-btn:active {
+            transform: none;
+          }
+
+          .guide-panel,
+          .guide-panel:not([hidden]) {
+            transform: none;
+            transition: opacity 120ms linear;
+          }
+        }
+
+        @keyframes rise-in {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" id="top">for-summer</a>
+    </header>
+
+    <main class="hero">
+      <svg
+        class="hero-art"
+        viewBox="0 0 320 180"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="160" cy="112" r="46" fill="var(--sun)" />
+        <path
+          d="M24 128H296"
+          stroke="var(--horizon)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M64 146H256"
+          stroke="var(--horizon)"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.7"
+        />
+        <path
+          d="M108 164H212"
+          stroke="var(--horizon)"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.45"
+        />
+      </svg>
+
+      <h1 class="hero-title">Welcome to summer</h1>
+      <p class="hero-copy">
+        A clean starting page for the for-summer project. Ready for your ideas,
+        layout, and code.
+      </p>
+
+      <div class="hero-actions">
+        <button
+          class="primary-btn"
+          type="button"
+          id="toggle-guide"
+          aria-expanded="false"
+          aria-controls="quick-start-panel"
+        >
+          Quick start
+        </button>
+      </div>
+
+      <section
+        class="guide-panel"
+        id="quick-start-panel"
+        aria-live="polite"
+        hidden
+      >
+        <div class="guide-card">
+          <h2>Start from this file</h2>
+          <ul class="guide-list">
+            <li>Edit <code>index.html</code> in the project root to shape your page.</li>
+            <li>Adjust theme colors and spacing inside <code>:root</code>.</li>
+            <li>Open this file in any browser to preview light and dark modes.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const toggleButton = document.getElementById("toggle-guide");
+      const guidePanel = document.getElementById("quick-start-panel");
+
+      toggleButton.addEventListener("click", () => {
+        const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+        toggleButton.setAttribute("aria-expanded", String(!isOpen));
+        guidePanel.hidden = isOpen;
+      });
+    </script>
+  </body>
+</html>
